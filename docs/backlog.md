@@ -152,3 +152,8 @@ packed, and its Windows gate checks the signature (`Get-AuthenticodeSignature`
 reports Valid). Trigger: the certificate profile exists.
 
 **Size:** S once the identity exists.
+
+## File opening and table selection
+
+- **Command-line open can report the wrong result.** `OpenSequence::settle` associates controller-wide signals with the next file. After a failed load, a synchronous idle observer may start a different file before the first error arrives. Its success then counts for the first file. Give the initiating open a correlated completion, including immediate refusal and diagnostic tabs. Use a QTest with a failed A and successful B launched on the idle transition. Small, spans the controller and sequence.
+- **MDF table selection builds the same channel list twice.** `Mdf4DocumentSession::tableHeader` and `tableRequest` derive lanes from the same group on first selection. Pass the first page plan’s lanes to the header. One group walk and one lane allocation disappear. Small, retain the existing table-page tests.
