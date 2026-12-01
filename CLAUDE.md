@@ -58,7 +58,7 @@ Run what the work needs: builds, tests, the app, attached hardware. These bounds
 - Stop what you start — servers, watchers, containers, subagents, crons, loops — before reporting done or wrapping.
 - A scratch, rehearsal or backup tree you create gets an empty `.parked` file at its top, so scans skip it.
 - Ask before touching a live service or shared database. Deploy, tag or release only when told — and ask for it once the work is ready to ship.
-- An HTML deliverable is a self-contained file in the repo, opened via `file://`; hosted only when asked.
+- An HTML deliverable, a published Artifact included, is a self-contained file in the repo that owns it, opened via `file://`, committed and pushed before the report, which names the file beside any URL; hosted only when asked.
 <!-- /block:7a710c -->
 
 <!-- block: Verification & Test Debt [id:7e5701] -->
@@ -69,6 +69,7 @@ The user's time is the scarce resource; machine time is not. Deliver results, no
 - No ceremony nobody asked for — probe harnesses, staged checklists, sign-off steps — and none in the product: no confirmation gates, preflight checklists, sign-off fields or "incomplete → refuse" states unless the spec asks. Honor a standing proof contract in `## Project notes`; invent no other gate.
 - Never block on the user. Nothing known broken plus a written open check — what to check, how to tell pass from fail — is done and committable. It goes in `docs/open_verification.md`, grouped by shared setup, where the project keeps one, else as an `UNVERIFIED:` line in `docs/handoff.md`; a handoff entry links its ledger checks, and no pruning drops an unresolved one. An open check is only for what no session can run — the user's hands or eyes, hardware or a desktop out of reach; a value the user measured or reported is verified — clear the check.
 - Grow host-runnable tests. Report real exit codes, not output tails.
+- A race or a flaky case is proven by one test that forces it and fails every time before the fix; never N runs, runs under load or looped suites.
 <!-- /block:7e5701 -->
 
 <!-- block: Agents & Delegation [id:a6e11d] -->
@@ -89,6 +90,7 @@ Non-trivial work: map the code → findings with evidence → a recommendation p
 
 - Every finding ends fixed, backlogged with its fix, or asked — never only reported. Leftover drift is yours: there is no other lane.
 - Low-stakes items: apply the default and list it in one table the user can veto; ask only about load-bearing forks.
+- A choice between architectures or tools rests on the experience and output it gives over years; what is installed, or least work, is a cost line, never the reason.
 - A text change that records landed work — a `CLAUDE.md` invariant line, a tool count, a proof row, a renamed reference, a doc line — is applied with the work and listed for veto in the report; a decision that changes cost, schedule, behaviour or geometry still waits for the user's word.
 - An agreed next step is carried out, not re-approved; a concern goes beside the result, not instead of it.
 - Define done up front, checkable where possible ("fix the bug" → a failing test that then passes). Renames and moves update every reference in the same change — grep, don't recall.
@@ -110,7 +112,7 @@ Non-trivial work: map the code → findings with evidence → a recommendation p
 - `[skip ci]` on every commit by default: free pushing must not load CI. CI runs when the user asks; when a repo's CI has not run for a week of pushes, ask whether to run it.
 - No remote: commit locally and say so if the action only adds commits, otherwise stop. A failed push: stop and say so. Never force-push, amend a pushed commit or skip hooks.
 - Submodules: fetch them (`git submodule foreach git fetch origin`) and build the push set at push time, never from a list; push each submodule before its parent.
-- Other sessions share these trees: their finished work commits with yours, named in the message; leave it only while visibly mid-edit and broken, never revert it. Stage explicit paths, never `git add -A`. Parallel agents in one tree share git's index: each stages its own paths and commits with `git commit -m … -- <paths>`. Announce the paths you claim and go on — a cross-session message can expire undelivered.
+- Other sessions share these trees: their finished work commits with yours, named in the message; leave it only while visibly mid-edit and broken, never revert it. Stage explicit paths, never `git add -A`. Parallel agents in one tree share git's index: each stages its own paths and commits with `git commit -m … -- <paths>`. No message to another session to announce a claim, a slot or a start: it wakes an idle one into a full uncached reload, and locks and queues guard shared resources.
 <!-- /block:c0a002 -->
 
 <!-- block: Greenfield — No Backwards-Compat [id:9e7f1d] -->
@@ -128,7 +130,7 @@ No external consumers: every contract we own — proto, API, schema, file format
 - A failing rule or limit comes with whose it is, where it is from and whether it matters outside the tool: "this board's rules, copied from the KiCad reference, want 0.3 mm to the edge; the corner has 0.2, which JLC accepts", not "breaks its 0.3 mm outline clearance".
 - Reply in the user's language. A document keeps its own; a new one defaults to English. Hungarian or German must read as native.
 - Editing the user's text: fix what was asked, keep their wording and tone; show a diff for anything more.
-- Outward text (mails, offers, slides): short and factual — no hype, hedging or generic advice, no question our documents already answer or whose answer changes nothing. Say where a deliverable was saved; never imply it was sent.
+- Outward text (mails, offers, slides): short and factual — no hype, hedging or generic advice, no question our documents already answer or whose answer changes nothing. A mail goes out only when it carries what solves the issue; no interim, acknowledgement or "follows soon" mail beside it. Say where a deliverable was saved; never imply it was sent.
 - A Hungarian client text does not sound like a boy scout: not `szívesen vállalom` but `örülnék, ha…`, and it says what sets a price, never `egyeztetjük`.
 - A report to a client states findings over the whole evidence — one figure with its spread, each limit with its cause and whose it is (our software or their hardware) — never a diary of runs or versions; corrections go in the covering mail.
 <!-- /block:f11e7a -->
