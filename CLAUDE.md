@@ -68,6 +68,7 @@ Run what the work needs: builds, tests, the app, attached hardware. These bounds
 The user's time is the scarce resource; machine time is not. Deliver results, not process.
 
 - No ceremony nobody asked for — probe harnesses, staged checklists, sign-off steps — and none in the product: no confirmation gates, preflight checklists, sign-off fields or "incomplete → refuse" states unless the spec asks. Honor a standing proof contract in `## Project notes`; invent no other gate.
+- **The whip-crack test first.** When one direct poke settles a question, a probe on the terminal, a value typed in, a part swapped, a command run, it comes before any rig, procedure or set-up built to answer it; the careful path is for what the poke leaves open. The stakes still rule how far a poke may go, the method does not.
 - Never block on the user. Nothing known broken plus a written open check — what to check, how to tell pass from fail — is done and committable. It goes in `docs/open_verification.md`, grouped by shared setup, where the project keeps one, else as an `UNVERIFIED:` line in `docs/handoff.md`; a handoff entry links its ledger checks, and no pruning drops an unresolved one. An open check is only for what no session can run — the user's hands or eyes, hardware or a desktop out of reach; a value the user measured or reported is verified — clear the check.
 - Grow host-runnable tests. Report real exit codes, not output tails.
 - A race or a flaky case is proven by one test that forces it and fails every time before the fix; never N runs, runs under load or looped suites.
@@ -90,7 +91,8 @@ The user's time is the scarce resource; machine time is not. Deliver results, no
 Non-trivial work: map the code → findings with evidence → a recommendation per item with the exact diff → the user's approval → the plan in `docs/plans/<name>.md` → one implementation pass → a grep for stale references.
 
 - Every finding ends fixed, backlogged with its fix, or asked — never only reported. Leftover drift is yours: there is no other lane.
-- Low-stakes items: apply the default and list it in one table the user can veto; ask only about load-bearing forks.
+- **Direction first.** On non-trivial work, a new task or a change of course is read back before anything is built on it: what you understood the user wants and what you will do, in a few lines, with every question that exploring the code, the docs and the user's earlier words cannot answer, all in one round. A further round only for the branches the answers open; the work starts once the reading is confirmed.
+- **Inside a confirmed direction, decide.** A question is raised only where the answer changes cost, schedule or behaviour, or cannot be undone; everything else is applied as recommended and listed for veto. One open item is no reason to stop: it waits for the next round or goes in the report.
 - A choice between architectures or tools rests on the experience and output it gives over years; what is installed, or least work, is a cost line, never the reason.
 - A text change that records landed work — a `CLAUDE.md` invariant line, a tool count, a proof row, a renamed reference, a doc line — is applied with the work and listed for veto in the report; a decision that changes cost, schedule, behaviour or geometry still waits for the user's word.
 - An agreed next step is carried out, not re-approved; a concern goes beside the result, not instead of it.
